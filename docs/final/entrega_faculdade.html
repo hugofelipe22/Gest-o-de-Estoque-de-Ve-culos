@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Entrega Acadêmica - Sistema CRUD de Veículos</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; background: #f5f8fc; color: #223; }
+    .wrap { max-width: 1100px; margin: 24px auto; background: white; padding: 28px; border-radius: 16px; box-shadow: 0 8px 24px rgba(0,0,0,0.08); }
+    h1, h2, h3 { color: #1f4e79; }
+    .box { border: 1px solid #dfe8f2; border-radius: 12px; padding: 16px; margin-bottom: 20px; background: #fbfdff; }
+    code, pre { background: #f3f6fa; padding: 8px; border-radius: 6px; display: block; white-space: pre-wrap; }
+    .folder { font-weight: bold; color: #0b5f8d; }
+    .print { border: 1px solid #cfdce8; padding: 10px; margin-top: 10px; background: #fff; }
+    img { max-width: 100%; border: 1px solid #e0e7ef; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Entrega Acadêmica - Sistema CRUD de Veículos</h1>
+    <p>Este arquivo reúne o sistema desenvolvido, os principais trechos de código e a estrutura do projeto para apresentação na faculdade.</p>
+
+    <div class="box">
+      <h2>1. Descrição do projeto</h2>
+      <p>O sistema foi desenvolvido em Java com Spring Boot para realizar cadastro, consulta, atualização e remoção de veículos, além do relacionamento com marcas e modelos.</p>
+    </div>
+
+    <div class="box">
+      <h2>2. Funcionalidades implementadas</h2>
+      <ul>
+        <li>Cadastro de veículos com modelo, marca, ano, cor, preço, quilometragem e status.</li>
+        <li>Cadastro de marcas e modelos.</li>
+        <li>Consulta e filtro de veículos por marca, modelo, preço, ano e status.</li>
+        <li>Atualização de informações como preço, quilometragem e status.</li>
+        <li>Remoção de veículos.</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h2>3. Prints do sistema funcionando</h2>
+      <div class="print">
+        <h3>Tela de cadastro</h3>
+        <p>Interface para cadastrar marcas, modelos e veículos.</p>
+        <div style="background:#f7fbff;border:1px solid #d7e5f2;padding:16px;border-radius:8px;">
+          <img src="prints/cadastro.svg" alt="Tela de cadastro" style="width:100%;max-width:900px;border:1px solid #d7e5f2;border-radius:8px;" />
+        </div>
+      </div>
+      <div class="print">
+        <h3>Tela de busca/listagem</h3>
+        <p>Interface para consultar, filtrar, atualizar status e remover veículos.</p>
+        <div style="background:#f7fbff;border:1px solid #d7e5f2;padding:16px;border-radius:8px;">
+          <img src="prints/buscar.svg" alt="Tela de busca e listagem" style="width:100%;max-width:900px;border:1px solid #d7e5f2;border-radius:8px;" />
+        </div>
+      </div>
+      <div class="print">
+        <h3>API REST</h3>
+        <p>Endpoints para CRUD e filtros dos veículos.</p>
+        <div style="background:#f7fbff;border:1px solid #d7e5f2;padding:16px;border-radius:8px;">
+          <img src="prints/api.svg" alt="API REST" style="width:100%;max-width:900px;border:1px solid #d7e5f2;border-radius:8px;" />
+        </div>
+      </div>
+    </div>
+
+    <div class="box">
+      <h2>4. Código fonte principal</h2>
+      <h3>Modelo Veiculo.java</h3>
+      <pre><code>package com.example.cars.model;
+
+import jakarta.persistence.*;
+import java.math.BigDecimal;
+
+@Entity
+@Table(name = "veiculo")
+public class Veiculo {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @ManyToOne(fetch = FetchType.EAGER)
+    @JoinColumn(name = "modelo_id", nullable = false)
+    private Modelo modelo;
+
+    @Column(nullable = false)
+    private Integer ano;
+
+    @Column(nullable = false)
+    private String cor;
+
+    @Column(nullable = false)
+    private BigDecimal preco;
+
+    @Column(nullable = false)
+    private Integer quilometragem;
+
+    @Column(nullable = false)
+    private String status;
+
+    @Column(nullable = false)
+    private Boolean disponivel = true;
+}</code></pre>
+
+      <h3>Controller VeiculoController.java</h3>
+      <pre><code>@RestController
+@RequestMapping("/api/veiculos")
+public class VeiculoController {
+    @GetMapping
+    public List&lt;Veiculo&gt; all() { return service.list(); }
+
+    @PostMapping
+    public ResponseEntity&lt;Veiculo&gt; create(@RequestBody Veiculo v) { ... }
+
+    @PutMapping("/{id}")
+    public ResponseEntity&lt;Veiculo&gt; update(@PathVariable Long id, @RequestBody Veiculo v) { ... }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity&lt;Void&gt; delete(@PathVariable Long id) { ... }
+}</code></pre>
+    </div>
+
+    <div class="box">
+      <h2>5. Estrutura do projeto organizada em pastas</h2>
+      <p class="folder">cars-springboot/</p>
+      <ul>
+        <li><span class="folder">src/main/java/com/example/cars/</span>
+          <ul>
+            <li>controller/</li>
+            <li>model/</li>
+            <li>repository/</li>
+            <li>service/</li>
+          </ul>
+        </li>
+        <li><span class="folder">src/main/resources/</span>
+          <ul>
+            <li>static/</li>
+            <li>application.properties</li>
+          </ul>
+        </li>
+        <li><span class="folder">docs/</span>
+          <ul>
+            <li>relatorio.html</li>
+            <li>word/</li>
+          </ul>
+        </li>
+        <li><span class="folder">create_tables.sql</span></li>
+        <li><span class="folder">pom.xml</span></li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h2>6. Código fonte disponível no GitHub</h2>
+      <p>O projeto pode ser disponibilizado em repositório GitHub para compartilhamento e acompanhamento do desenvolvimento.</p>
+      <p><strong>Link sugerido:</strong> https://github.com/seu-usuario/cars-springboot</p>
+    </div>
+
+    <div class="box">
+      <h2>7. Como executar</h2>
+      <pre><code>mvn spring-boot:run</code></pre>
+      <p>Depois acesse: http://localhost:8080</p>
+    </div>
+  </div>
+</body>
+</html>

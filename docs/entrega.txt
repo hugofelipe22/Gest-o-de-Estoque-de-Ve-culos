@@ -1,0 +1,5 @@
+Arquivos prontos para entrega:
+- relatorio.pdf
+- relatorio.docx
+
+Localização: docs/word/ e docs/

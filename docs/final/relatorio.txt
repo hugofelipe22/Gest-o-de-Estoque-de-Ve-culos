@@ -1,0 +1,58 @@
+Relatório - Sistema de Cadastro de Veículos
+
+Objetivo:
+Desenvolver uma aplicação web para gerenciamento de marcas, modelos e veículos, com foco em POO, persistência e interface simples.
+
+Levantamento de requisitos (mínimo 10 perguntas com simulação de respostas):
+1. O sistema deve permitir o cadastro de marcas? Sim.
+2. O sistema deve permitir o cadastro de modelos? Sim.
+3. O sistema deve permitir o cadastro de veículos? Sim.
+4. O sistema deve listar todos os veículos cadastrados? Sim.
+5. O sistema deve permitir buscar veículos por filtros? Sim.
+6. O sistema deve armazenar preço e ano do veículo? Sim.
+7. O sistema deve informar se o veículo está disponível? Sim.
+8. O sistema deve relacionar modelo a uma marca? Sim.
+9. O sistema deve ser acessado por navegador web? Sim.
+10. O sistema deve rodar com banco relacional? Sim.
+
+Principais entidades do sistema:
+- Marca: representa a fabricante ou montadora do veículo.
+- Modelo: representa a linha ou versão do veículo, vinculada a uma marca.
+- Veículo: representa o cadastro principal, com ano, cor, preço, quilometragem, status e disponibilidade.
+
+Aplicação dos conceitos de Programação Orientada a Objetos:
+- Classes: Marca, Modelo e Veículo foram modeladas como classes.
+- Atributos: cada classe possui dados relevantes para o domínio.
+- Métodos: os serviços expõem operações de criação, leitura, atualização e exclusão.
+- Encapsulamento: os atributos são acessados por getters e setters.
+- Herança: não foi aplicada de forma explícita, mas a estrutura permite evolução futura.
+
+Requisitos funcionais e não funcionais:
+Funcionais:
+- Cadastrar marcas
+- Cadastrar modelos vinculados a marcas
+- Cadastrar veículos com dados completos
+- Consultar veículos por filtros
+- Atualizar status e remover veículos
+
+Não funcionais:
+- Interface simples e intuitiva
+- Compatível com Java 25 e Spring Boot 3.5
+- Persistência em banco relacional
+- Execução local com facilidade de uso
+
+Justificativa das tecnologias escolhidas:
+- Java: linguagem robusta, amplamente utilizada em sistemas corporativos.
+- Spring Boot: acelera o desenvolvimento com configuração simples e organização em camadas.
+- MySQL: banco relacional confiável para armazenar dados estruturados.
+- H2: facilita a execução local e testes sem necessidade de um servidor externo.
+
+Tecnologias:
+Java 25, Spring Boot 3.5.0, Maven, H2, MySQL, HTML/CSS/JavaScript
+
+Como executar:
+No diretório do projeto, execute: mvn spring-boot:run
+Depois acesse: http://localhost:8080
+
+Conclusão:
+O projeto atende ao objetivo acadêmico de demonstrar conceitos de programação orientada a objetos, persistência e desenvolvimento web com Java.

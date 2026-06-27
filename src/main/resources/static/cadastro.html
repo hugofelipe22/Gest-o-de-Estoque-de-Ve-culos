@@ -1,0 +1,120 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Cadastro de Veículos</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; background: linear-gradient(135deg, #f4f7fb, #e9f2ff); color: #233; }
+    .nav { background: #1f4e79; color: white; padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; }
+    .nav a { color: white; text-decoration: none; margin-left: 12px; font-weight: bold; }
+    .container { max-width: 900px; margin: 24px auto; background: white; border-radius: 14px; padding: 24px; box-shadow: 0 6px 18px rgba(0,0,0,0.12); }
+    h2 { margin-top: 0; color: #1f4e79; }
+    .card { border: 1px solid #dce7f3; border-radius: 10px; padding: 16px; margin-bottom: 16px; background: #fbfdff; }
+    label { display: inline-block; width: 110px; margin-bottom: 8px; font-weight: 600; }
+    input, select, button { padding: 8px; border-radius: 6px; border: 1px solid #c8d5e3; }
+    button { background: #1f4e79; color: white; cursor: pointer; margin-top: 6px; }
+    button:hover { background: #163a5b; }
+    .msg { margin-top: 10px; font-weight: 600; color: #0b6b3a; }
+  </style>
+</head>
+<body>
+  <div class="nav">
+    <strong>Cars App</strong>
+    <div>
+      <a href="/cadastro.html">Cadastro</a>
+      <a href="/index.html">Busca</a>
+    </div>
+  </div>
+
+  <div class="container">
+    <h2>Cadastro</h2>
+
+    <div class="card">
+      <h3>Nova Marca</h3>
+      <label>Nome</label><input id="marcaNome" type="text"><br>
+      <button id="btnCreateMarca">Salvar Marca</button>
+      <div id="marcaMsg" class="msg"></div>
+    </div>
+
+    <div class="card">
+      <h3>Novo Modelo</h3>
+      <label>Nome</label><input id="modeloNome" type="text"><br>
+      <label>Marca ID</label><input id="modeloMarcaId" type="number"><br>
+      <button id="btnCreateModelo">Salvar Modelo</button>
+      <div id="modeloMsg" class="msg"></div>
+    </div>
+
+    <div class="card">
+      <h3>Novo Veículo</h3>
+      <label>Modelo ID</label><input id="veiculoModeloId" type="number"><br>
+      <label>Ano</label><input id="veiculoAno" type="number"><br>
+      <label>Cor</label><input id="veiculoCor" type="text"><br>
+      <label>Preço</label><input id="veiculoPreco" type="number" step="0.01"><br>
+      <label>Quilometragem</label><input id="veiculoQuilometragem" type="number"><br>
+      <label>Status</label><select id="veiculoStatus"><option value="Disponível">Disponível</option><option value="Vendido">Vendido</option><option value="Reservado">Reservado</option></select><br>
+      <label>Disponível</label>
+      <select id="veiculoDisponivel"><option value="true">Sim</option><option value="false">Não</option></select><br>
+      <button id="btnCreateVeiculo">Salvar Veículo</button>
+      <div id="veiculoMsg" class="msg"></div>
+    </div>
+  </div>
+
+  <script>
+    function showMessage(id, msg) {
+      document.getElementById(id).textContent = msg;
+    }
+
+    document.getElementById('btnCreateMarca').addEventListener('click', () => {
+      const nome = document.getElementById('marcaNome').value.trim();
+      if (!nome) return showMessage('marcaMsg', 'Informe o nome da marca.');
+      fetch('/api/marcas', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ nome })
+      }).then(r => r.json()).then(() => {
+        showMessage('marcaMsg', 'Marca cadastrada com sucesso!');
+        document.getElementById('marcaNome').value = '';
+      }).catch(() => showMessage('marcaMsg', 'Erro ao cadastrar marca.'));
+    });
+
+    document.getElementById('btnCreateModelo').addEventListener('click', () => {
+      const nome = document.getElementById('modeloNome').value.trim();
+      const marcaId = document.getElementById('modeloMarcaId').value;
+      if (!nome || !marcaId) return showMessage('modeloMsg', 'Informe o nome e a marca do modelo.');
+      fetch('/api/modelos', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ nome, marca: { id: Number(marcaId) } })
+      }).then(r => r.json()).then(() => {
+        showMessage('modeloMsg', 'Modelo cadastrado com sucesso!');
+        document.getElementById('modeloNome').value = '';
+        document.getElementById('modeloMarcaId').value = '';
+      }).catch(() => showMessage('modeloMsg', 'Erro ao cadastrar modelo.'));
+    });
+
+    document.getElementById('btnCreateVeiculo').addEventListener('click', () => {
+      const modeloId = document.getElementById('veiculoModeloId').value;
+      const ano = Number(document.getElementById('veiculoAno').value);
+      const preco = Number(document.getElementById('veiculoPreco').value);
+      const disponivel = document.getElementById('veiculoDisponivel').value === 'true';
+      if (!modeloId || !ano || !preco) return showMessage('veiculoMsg', 'Preencha modelo, ano e preço.');
+      const cor = document.getElementById('veiculoCor').value.trim();
+      const quilometragem = Number(document.getElementById('veiculoQuilometragem').value);
+      const status = document.getElementById('veiculoStatus').value;
+      if (!cor || !quilometragem) return showMessage('veiculoMsg', 'Preencha cor e quilometragem.');
+      fetch('/api/veiculos', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ modelo: { id: Number(modeloId) }, ano, cor, preco, quilometragem, status, disponivel })
+      }).then(r => r.json()).then(() => {
+        showMessage('veiculoMsg', 'Veículo cadastrado com sucesso!');
+        document.getElementById('veiculoModeloId').value = '';
+        document.getElementById('veiculoAno').value = '';
+        document.getElementById('veiculoCor').value = '';
+        document.getElementById('veiculoPreco').value = '';
+        document.getElementById('veiculoQuilometragem').value = '';
+      }).catch(() => showMessage('veiculoMsg', 'Erro ao cadastrar veículo.'));
+    });
+  </script>
+</body>
+</html>

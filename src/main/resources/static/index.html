@@ -1,0 +1,97 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Buscar Veículos</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; background: linear-gradient(135deg, #f4f7fb, #e9f2ff); color: #233; }
+    .nav { background: #1f4e79; color: white; padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; }
+    .nav a { color: white; text-decoration: none; margin-left: 12px; font-weight: bold; }
+    .container { max-width: 1100px; margin: 24px auto; background: white; border-radius: 14px; padding: 24px; box-shadow: 0 6px 18px rgba(0,0,0,0.12); }
+    h2 { margin-top: 0; color: #1f4e79; }
+    .filters { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin-bottom: 12px; }
+    label { display: block; font-weight: 600; margin-bottom: 4px; }
+    input, select, button { width: 100%; padding: 8px; border-radius: 6px; border: 1px solid #c8d5e3; box-sizing: border-box; }
+    button { background: #1f4e79; color: white; cursor: pointer; margin-top: 6px; }
+    button:hover { background: #163a5b; }
+    table { border-collapse: collapse; width:100%; margin-top:16px }
+    th, td { border:1px solid #dce7f3; padding:8px; text-align: left; }
+    th { background: #f0f6fc; }
+  </style>
+</head>
+<body>
+  <div class="nav">
+    <strong>Cars App</strong>
+    <div>
+      <a href="/cadastro.html">Cadastro</a>
+      <a href="/index.html">Busca</a>
+    </div>
+  </div>
+
+  <div class="container">
+    <h2>Busca de Veículos</h2>
+    <div class="filters">
+      <div><label>Marca ID</label><input id="marcaId" type="number"></div>
+      <div><label>Modelo ID</label><input id="modeloId" type="number"></div>
+      <div><label>Min Preço</label><input id="minPrice" type="number" step="0.01"></div>
+      <div><label>Max Preço</label><input id="maxPrice" type="number" step="0.01"></div>
+      <div><label>Ano</label><input id="ano" type="number"></div>
+      <div><label>Disponível</label><select id="disponivel"><option value="">--</option><option value="true">Sim</option><option value="false">Não</option></select></div>
+    </div>
+    <div>
+      <button id="btnSearch">Buscar</button>
+      <button id="btnAll">Listar Todos</button>
+    </div>
+
+    <div id="results"></div>
+  </div>
+
+  <script>
+    const results = document.getElementById('results');
+    function render(list) {
+      if (!list || list.length === 0) { results.innerHTML = '<p>Nenhum resultado</p>'; return; }
+      let html = '<table><thead><tr><th>ID</th><th>Marca</th><th>Modelo</th><th>Ano</th><th>Cor</th><th>Preço</th><th>Quilometragem</th><th>Status</th><th>Disponível</th><th>Ações</th></tr></thead><tbody>';
+      list.forEach(v => {
+        const marca = v.modelo && v.modelo.marca ? v.modelo.marca.nome : '';
+        const modelo = v.modelo ? v.modelo.nome : '';
+        html += `<tr><td>${v.id}</td><td>${marca}</td><td>${modelo}</td><td>${v.ano}</td><td>${v.cor || ''}</td><td>${v.preco}</td><td>${v.quilometragem || ''}</td><td>${v.status || ''}</td><td>${v.disponivel}</td><td><button onclick="updateStatus(${v.id})">Atualizar</button> <button onclick="deleteVehicle(${v.id})">Remover</button></td></tr>`;
+      });
+      html += '</tbody></table>';
+      results.innerHTML = html;
+    }
+
+    document.getElementById('btnSearch').addEventListener('click', () => {
+      const params = new URLSearchParams();
+      [['marcaId','marcaId'],['modeloId','modeloId'],['minPrice','minPrice'],['maxPrice','maxPrice'],['ano','ano']].forEach(k => {
+        const val = document.getElementById(k[1]).value;
+        if (val) params.append(k[0], val);
+      });
+      const disp = document.getElementById('disponivel').value;
+      if (disp !== '') params.append('disponivel', disp);
+      fetch('/api/veiculos/search?' + params.toString())
+        .then(r => r.json()).then(render).catch(e => { results.innerHTML = '<p>Erro: '+e+'</p>'; });
+    });
+
+    document.getElementById('btnAll').addEventListener('click', () => {
+      fetch('/api/veiculos').then(r => r.json()).then(render).catch(e => { results.innerHTML = '<p>Erro: '+e+'</p>'; });
+    });
+
+    window.updateStatus = function(id) {
+      const novoStatus = prompt('Novo status para o veículo:', 'Disponível');
+      if (!novoStatus) return;
+      fetch('/api/veiculos/' + id, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ status: novoStatus })
+      }).then(() => document.getElementById('btnAll').click()).catch(() => alert('Erro ao atualizar status.'));
+    };
+
+    window.deleteVehicle = function(id) {
+      if (!confirm('Deseja remover este veículo?')) return;
+      fetch('/api/veiculos/' + id, { method: 'DELETE' }).then(() => document.getElementById('btnAll').click()).catch(() => alert('Erro ao remover veículo.'));
+    };
+
+    document.getElementById('btnAll').click();
+  </script>
+</body>
+</html>

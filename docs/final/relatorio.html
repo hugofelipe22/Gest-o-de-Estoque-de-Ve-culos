@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Relatório - Sistema de Cadastro de Veículos</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 40px; line-height: 1.6; }
+    h1, h2 { color: #1f4e79; }
+    .box { border: 1px solid #ccc; padding: 16px; margin-top: 20px; }
+  </style>
+</head>
+<body>
+  <h1>Relatório - Sistema de Cadastro de Veículos</h1>
+  <p><strong>Projeto:</strong> cadastro, consulta, atualização e remoção de veículos</p>
+  <p><strong>Tecnologias:</strong> Java 25, Spring Boot 3.5.0, Maven, H2, MySQL, HTML/CSS/JavaScript</p>
+
+  <div class="box">
+    <h2>1. Objetivo</h2>
+    <p>Desenvolver uma aplicação web para gerenciamento de marcas, modelos e veículos, com foco em POO, persistência e interface simples.</p>
+  </div>
+
+  <div class="box">
+    <h2>2. Levantamento de requisitos (mínimo 10 perguntas com simulação de respostas)</h2>
+    <ol>
+      <li>O sistema deve permitir o cadastro de marcas? <strong>Sim.</strong></li>
+      <li>O sistema deve permitir o cadastro de modelos? <strong>Sim.</strong></li>
+      <li>O sistema deve permitir o cadastro de veículos? <strong>Sim.</strong></li>
+      <li>O sistema deve listar todos os veículos cadastrados? <strong>Sim.</strong></li>
+      <li>O sistema deve permitir buscar veículos por filtros? <strong>Sim.</strong></li>
+      <li>O sistema deve armazenar preço e ano do veículo? <strong>Sim.</strong></li>
+      <li>O sistema deve informar se o veículo está disponível? <strong>Sim.</strong></li>
+      <li>O sistema deve relacionar modelo a uma marca? <strong>Sim.</strong></li>
+      <li>O sistema deve ser acessado por navegador web? <strong>Sim.</strong></li>
+      <li>O sistema deve rodar com banco relacional? <strong>Sim.</strong></li>
+    </ol>
+  </div>
+
+  <div class="box">
+    <h2>3. Principais entidades do sistema</h2>
+    <ul>
+      <li><strong>Marca:</strong> representa a fabricante ou montadora do veículo.</li>
+      <li><strong>Modelo:</strong> representa a linha ou versão do veículo, vinculada a uma marca.</li>
+      <li><strong>Veículo:</strong> representa o cadastro principal, com ano, cor, preço, quilometragem, status e disponibilidade.</li>
+    </ul>
+  </div>
+
+  <div class="box">
+    <h2>4. Aplicação dos conceitos de Programação Orientada a Objetos</h2>
+    <ul>
+      <li><strong>Classes:</strong> Marca, Modelo e Veículo foram modeladas como classes.</li>
+      <li><strong>Atributos:</strong> cada classe possui dados relevantes para o domínio.</li>
+      <li><strong>Métodos:</strong> os serviços expõem operações de criação, leitura, atualização e exclusão.</li>
+      <li><strong>Encapsulamento:</strong> os atributos são acessados por getters e setters.</li>
+      <li><strong>Herança:</strong> não foi aplicada de forma explícita, mas a estrutura permite evolução futura.</li>
+    </ul>
+  </div>
+
+  <div class="box">
+    <h2>5. Requisitos funcionais e não funcionais</h2>
+    <h3>Funcionais</h3>
+    <ul>
+      <li>Cadastrar marcas</li>
+      <li>Cadastrar modelos vinculados a marcas</li>
+      <li>Cadastrar veículos com dados completos</li>
+      <li>Consultar veículos por filtros</li>
+      <li>Atualizar status e remover veículos</li>
+    </ul>
+    <h3>Não funcionais</h3>
+    <ul>
+      <li>Interface simples e intuitiva</li>
+      <li>Compatível com Java 25 e Spring Boot 3.5</li>
+      <li>Persistência em banco relacional</li>
+      <li>Execução local com facilidade de uso</li>
+    </ul>
+  </div>
+
+  <div class="box">
+    <h2>6. Justificativa das tecnologias escolhidas</h2>
+    <ul>
+      <li><strong>Java:</strong> linguagem robusta, amplamente utilizada em sistemas corporativos.</li>
+      <li><strong>Spring Boot:</strong> acelera o desenvolvimento com configuração simples e organização em camadas.</li>
+      <li><strong>MySQL:</strong> banco relacional confiável para armazenar dados estruturados.</li>
+      <li><strong>H2:</strong> facilita a execução local e testes sem necessidade de um servidor externo.</li>
+    </ul>
+  </div>
+
+  <div class="box">
+    <h2>7. Funcionalidades entregues</h2>
+    <p>A aplicação permite cadastrar veículos, consultar registros, alterar status e remover itens. O sistema está pronto para uso local e para demonstração acadêmica.</p>
+  </div>
+
+  <div class="box">
+    <h2>8. Como executar</h2>
+    <p>No diretório do projeto, execute:</p>
+    <pre>mvn spring-boot:run</pre>
+    <p>Depois acesse: http://localhost:8080</p>
+  </div>
+
+  <div class="box">
+    <h2>9. Conclusão</h2>
+    <p>O projeto atende ao objetivo acadêmico de demonstrar conceitos de programação orientada a objetos, persistência e desenvolvimento web com Java.</p>
+  </div>
+</body>
+</html>
